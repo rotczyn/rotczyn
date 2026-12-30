@@ -1,42 +1,55 @@
-<div id="header" align="center">
-  <img src="https://raw.githubusercontent.com/rotczyn/assets/refs/heads/main/687474703a2f2f64726976652e676f6f676c652e636f6d2f75633f6578706f72743d766965772669643d31654269324672633649327551304256594d61696c6630394d42782d6258646d5a.png"/>
-  <h1 align="center">Hello!👋</h1>
-  <h3 align="center">
-   I'm a developer from Argentina, specializing in the MERN stack and PHP. I'm passionate about creating powerful web applications and constantly strive to expand my knowledge. While I already have a solid foundation, I’m always learning and growing through various training opportunities.
-  </h3>
-  <a href="https://www.instagram.com/santisinho/" target="_blank">
-    <img src="https://www.svgrepo.com/show/520798/instagram.svg" alt="Icon Instagram" width="50px"/>
-  </a>
-  <a href="https://twitter.com/rotczyn" target="_blank">
-    <img src="https://www.svgrepo.com/show/510291/twitter.svg" alt="Icon Twitter" width="46px"/>
-  </a>
-  <a href="https://www.linkedin.com/in/rotczyn/" target="_blank">
-    <img src="https://www.svgrepo.com/show/510045/linkedin.svg" alt="Icon LinkedIn" width="40px"/>
-  </a>
-</div>
-<hr>
+![Santiago Rotczyn — Full-stack engineer and AI coding agent evaluator based in Buenos Aires, Argentina](https://raw.githubusercontent.com/rotczyn/rotczyn/main/profile/route.svg)
 
-### About Me:
-- How to reach me **santiagorotczyn@gmail.com**
-- I'm currently working as a developer, specializing in **MERN stack and PHP**.
+[LinkedIn](https://www.linkedin.com/in/rotczyn/) · [Email](mailto:santiagorotczyn@gmail.com) · English C1 · Native Spanish · Open to remote work
 
-<h3>Languages and Tools:</h3>
-<div>
-  <img src="https://www.svgrepo.com/show/512355/html-124.svg" alt="HTML5" width="40px"/>
-  <img src="https://www.svgrepo.com/show/508794/css3-01.svg" alt="CSS3" width="40px"/>
-  <img src="https://www.svgrepo.com/show/512400/javascript-155.svg" alt="JavaScript" width="40px"/>
-  <img src="https://www.svgrepo.com/show/473619/git.svg" alt="Git" width="40px"/>
-  <img src="https://www.svgrepo.com/show/314392/node.svg" alt="Node" width="40px"/>
-  <img src="https://www.svgrepo.com/show/503536/react.svg" alt="React" width="40px"/>
-  <img src="https://www.svgrepo.com/show/512738/python-127.svg" alt="Python" width="40px"/>
-  <img src="https://www.svgrepo.com/show/508921/java.svg" alt="Java" width="40px"/>
-  <img src="https://www.svgrepo.com/show/394296/mysql.svg" alt="MySQL" width="40px"/>
-  <img src="https://www.svgrepo.com/show/508752/photoshop.svg" alt="Photoshop" width="40px"/>
-  <img src="https://www.svgrepo.com/show/508792/corel-draw.svg" alt="Corel" width="40px"/>
-  <img src="https://www.svgrepo.com/show/508749/illustrator.svg" alt="Illustrator" width="40px"/>
-  <img src="https://www.svgrepo.com/show/473606/firebase.svg" alt="Firebase" width="40px"/>
-  <img src="https://www.svgrepo.com/show/512378/php.svg" alt="PHP" width="40px"/>
-</div>
-<hr>
+I build web applications and evaluate how well AI coding agents turn requirements into working software. I’ve worked in software engineering since 2020, from industrial systems to public services and games.
 
-[![GitHub Streak](https://github-readme-streak-stats.herokuapp.com?user=rotczyn&theme=tokyonight&hide_border=true&border_radius=6.4&date_format=j%20M%5B%20Y%5D&mode=weekly&card_width=1000&background=53%2C8A10EB%2C2E0F4A)](https://git.io/streak-stats)
+## Evaluating AI through games
+
+At **Revelo**, I developed **16 playable prototypes in two months** with AI coding agents. I turn game design documents into prompts, play through each build, and use acceptance criteria to check what changed across iterations.
+
+One question I keep coming back to is whether a fix holds up the second time a player performs an action.
+
+<details>
+<summary><strong>Sample evaluation · Can a player collect the same reward twice?</strong></summary>
+
+### Design rule
+
+A player earns 10 coins the first time they reach a checkpoint. Restarting from that checkpoint preserves the balance. Starting a new run resets both the balance and the checkpoint.
+
+### Test plan
+
+| Action | Expected result |
+| --- | --- |
+| Start a run and cross the checkpoint | The balance changes from 0 to 10. The reward appears once. |
+| Walk back and cross it again | The balance stays at 10. No reward appears. |
+| Restart from the checkpoint and move across it | The balance stays at 10, including on the first frame after restart. |
+| Start a new run and cross the checkpoint | The balance starts at 0 and reaches 10. The reward appears again. |
+
+### Example feedback to the agent
+
+> Restarting at the checkpoint brings the balance to 20 before I move. Walking back across it during normal play works correctly. Preserve the claimed reward when restoring a checkpoint, and clear it only when a new run starts. Keep the first reward animation intact.
+
+**Pass criteria** · All four checks must pass. I compare the visible counter with the amount the player can actually spend to catch fixes that only change the display.
+
+</details>
+
+## Engineering work
+
+**Infostore Solutions · Full-stack development**  
+I build public-service applications that take requests from submission through review, payment, and approval. My work spans role-based workflows, REST integrations, reporting, and map-based interfaces.
+
+**IQ Safe · Connected devices**  
+I build the software connecting embedded devices to a Flutter app through MQTT and cloud APIs. I focus on device pairing, local control, and how the system behaves when connectivity drops.
+
+**CivicWire / BNO News · Backend development**  
+I led backend development for a social platform, building authentication, API middleware, and data models with Node.js, Express, and MongoDB.
+
+## Tools I work with
+
+| Area | Technologies |
+| --- | --- |
+| Web | TypeScript, JavaScript, React, Next.js, Vue |
+| APIs | Node.js, Express, PHP, Laravel, Python, FastAPI |
+| Data & infrastructure | PostgreSQL, MySQL, MongoDB, Docker, AWS |
+| Mobile & devices | Flutter, MQTT, ESP32 |
